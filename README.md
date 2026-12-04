@@ -1,57 +1,67 @@
-# Sistema inteligente de distribución — versión modular
+# Sistema inteligente para un centro de distribución
 
-Examen de la Unidad 3 de *Fundamentos de Inteligencia Artificial*. Parte del programa
-monolítico `p28examenunidad3.py`, que se conserva sin cambios como referencia, y lo
-divide en módulos independientes con estas mejoras:
+Examen de la Unidad 3 de Fundamentos de Inteligencia Artificial. Logística Mexicana S.A. de C.V.
 
-- Seis variables nuevas en los envíos simulados.
-- Carga masiva con PySpark y almacenamiento en Parquet.
-- Métricas adicionales del Random Forest: ROC-AUC, línea base y análisis de umbral.
-- Justificación del número de grupos de K-Means (método del codo y silueta) y una gráfica más clara.
-- Análisis de errores de la CNN y predicción de cualquier imagen con su nivel de seguridad.
-- Reutilización de los modelos guardados.
-- Interfaz web en Streamlit para probar envíos nuevos.
-- Pruebas automáticas con pytest.
+Es la versión modular del examen resuelto `p28examenunidad3.py`, separada en un archivo por actividad, con carga masiva en Spark y una interfaz web con Streamlit.
 
-## Estructura
+## Actividades
 
-| Archivo | Responsabilidad |
+| Archivo | Qué hace |
 |---|---|
-| `config.py` | Semilla, rutas, listas de variables e interruptores |
-| `generacion_datos.py` | Actividad 1: genera los envíos simulados |
-| `carga_spark.py` | Carga masiva con Spark, agregaciones y Parquet |
-| `random_forest.py` | Actividad 2: entrena o carga, evalúa y predice envíos nuevos |
-| `kmeans_envios.py` | Actividad 3: segmentación, evaluación de k y gráficas |
-| `cnn.py` | Actividad 4: red convolucional con MNIST |
-| `verificacion.py` | Actividad 5: validaciones con `assert` |
-| `main.py` | Ejecuta todo en orden desde la terminal |
-| `app.py` | Interfaz web (Streamlit) |
-| `.streamlit/config.toml` | Tema visual de la interfaz: colores, tipografía y bordes |
+| `config.py` | Semilla, carpetas, lista de variables e interruptores |
+| `generacion_datos.py` | Actividad 1, genera 1,000,000 de envíos con NumPy y Pandas |
+| `carga_spark.py` | Carga los envíos en Spark, saca resúmenes y los guarda en Parquet |
+| `random_forest.py` | Actividad 2, predice si un envío llega con retraso |
+| `kmeans_envios.py` | Actividad 3, agrupa los envíos en 3 grupos |
+| `cnn.py` | Actividad 4, red neuronal que reconoce números escritos a mano con MNIST |
+| `verificacion.py` | Revisa que todo haya salido bien |
+| `main.py` | Corre todo en la terminal |
+| `app.py` | La página web con Streamlit |
 | `tests/` | Pruebas automáticas |
 
-## Ejecución
+## Variables de cada envío
 
-Requiere Python 3.12 y Java 17 o superior, que Spark necesita.
+`distancia_km`, `peso_kg`, `trafico`, `preparacion_horas`, `paquetes`, `experiencia_conductor`, `antiguedad_vehiculo`, `zona_destino`, `dia_semana`, `entrega_express` y `requiere_firma`. La variable a predecir es `retraso`, que vale 1 si el envío llegó tarde y 0 si no.
+
+## Lo que se agregó respecto a la p28
+
+- Separado en módulos
+- Seis variables nuevas en los envíos
+- Carga masiva con Spark y guardado en Parquet
+- Interfaz web con Streamlit
+- Formulario para probar un envío nuevo
+- Los modelos guardados se cargan en vez de entrenar cada vez
+- Se puede elegir la imagen que ve la CNN o una al azar
+- Gráfica de K-Means más clara
+- Más métricas y gráficas del Random Forest, K-Means y la CNN
+- Pruebas automáticas con pytest
+
+## Cómo correrlo
+
+Se necesita Python 3 y Java para Spark.
+
+Para instalar las librerías, con la versión de PyTorch sin tarjeta de video:
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
-python main.py            # genera datos, entrena y guarda resultados
-streamlit run app.py      # interfaz web en http://localhost:8501
-python -m pytest -v       # pruebas automáticas
 ```
 
-Interruptores, que se pasan como variables de entorno:
-
-| Variable | Valor por defecto | Efecto |
-|---|---|---|
-| `TOTAL_ENVIOS` | 1000000 | Cantidad de envíos a generar |
-| `EJECUTAR_CNN` | 1 | `0` omite la red neuronal |
-| `EJECUTAR_SPARK` | 1 | `0` omite la carga con Spark |
-| `REENTRENAR` | 0 | `1` entrena de nuevo aunque existan modelos guardados |
-
-Ejemplo de prueba rápida:
+Versión en terminal:
 
 ```bash
-TOTAL_ENVIOS=50000 EJECUTAR_CNN=0 python main.py
+python main.py
 ```
+
+Versión web, se abre en http://localhost:8501 (primero hay que correr `main.py`):
+
+```bash
+streamlit run app.py
+```
+
+Pruebas automáticas:
+
+```bash
+python -m pytest
+```
+
+La primera vez entrena todos los modelos y descarga MNIST, así que tarda unos minutos. Después los carga de la carpeta `modelos` y arranca más rápido.
