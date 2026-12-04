@@ -11,3 +11,6 @@ datos/
 modelos/
 resultados/envios_segmentados.csv
 *.log
+
+# Material de apoyo local
+*.docx
