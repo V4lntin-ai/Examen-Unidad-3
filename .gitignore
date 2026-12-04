@@ -1,0 +1,13 @@
+# Entorno y cache de Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.claude/
+
+# Archivos pesados generados por main.py (se recrean al ejecutarlo).
+# Los modelos y los CSV de 1,000,000 de filas superan el limite de GitHub.
+datos/
+modelos/
+resultados/envios_segmentados.csv
+*.log

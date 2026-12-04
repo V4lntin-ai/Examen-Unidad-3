@@ -1,0 +1,108 @@
+{
+  "total_envios": 1000000,
+  "tiempos_s": {
+    "generacion": 19.4,
+    "spark": 47.2,
+    "random_forest": 10.6,
+    "kmeans": 19.5,
+    "cnn": 12.3,
+    "total": 109.1
+  },
+  "datos": {
+    "registros": 1000000,
+    "nulos": 0,
+    "a_tiempo": 87642,
+    "con_retraso": 912358,
+    "porcentaje_retrasos": 91.2358,
+    "intercepto": -4.0
+  },
+  "spark": {
+    "total": 1000000,
+    "tamano_csv_mb": 71.4,
+    "tamano_parquet_mb": 26.3
+  },
+  "random_forest": {
+    "entrenado": false,
+    "n_entrenamiento": 800000,
+    "n_prueba": 200000,
+    "parametros": {
+      "n_estimators": 100,
+      "max_depth": 18,
+      "min_samples_split": 10,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced",
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "metricas": {
+      "accuracy": 0.912765,
+      "precision": 0.9867907942632284,
+      "recall": 0.9166557060809329,
+      "f1": 0.9504311385751829,
+      "roc_auc": 0.9638713820399651,
+      "accuracy_linea_base": 0.91236
+    },
+    "matriz": [
+      [
+        15289,
+        2239
+      ],
+      [
+        15208,
+        167264
+      ]
+    ]
+  },
+  "kmeans": {
+    "entrenado": false,
+    "conteo": {
+      "0": 311277,
+      "1": 376521,
+      "2": 312202
+    },
+    "varianza_pca": [
+      0.14339122576111238,
+      0.1431106833504519
+    ],
+    "variables_grafica": [
+      "experiencia_conductor",
+      "antiguedad_vehiculo"
+    ]
+  },
+  "cnn": {
+    "entrenado": false,
+    "dispositivo": "cpu",
+    "historial_perdida": [],
+    "accuracy": 0.9903,
+    "errores_total": 97,
+    "total": 10000,
+    "seguridad_aciertos": 0.9960756301879883,
+    "seguridad_errores": 0.7499001622200012
+  },
+  "verificacion": {
+    "total_registros": 1000000,
+    "columnas": [
+      "distancia_km",
+      "peso_kg",
+      "trafico",
+      "preparacion_horas",
+      "paquetes",
+      "experiencia_conductor",
+      "antiguedad_vehiculo",
+      "zona_destino",
+      "dia_semana",
+      "entrega_express",
+      "requiere_firma",
+      "retraso",
+      "cluster"
+    ],
+    "valores_nulos": 0,
+    "clusters": 3,
+    "validaciones": [
+      "Registros = 1,000,000",
+      "Sin valores nulos",
+      "K-Means formo 3 grupos",
+      "retraso solo contiene 0 y 1"
+    ]
+  }
+}

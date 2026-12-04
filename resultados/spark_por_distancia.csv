@@ -1,0 +1,4 @@
+rango_distancia,envios,porcentaje_retraso
+1. Corta (<500 km),332554,75.81
+2. Media (500-1000 km),333599,97.89
+3. Larga (>=1000 km),333847,99.95

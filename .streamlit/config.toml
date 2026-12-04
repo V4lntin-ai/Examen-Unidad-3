@@ -1,0 +1,26 @@
+# Tema visual de la interfaz (Streamlit).
+# Paleta sobria de alto contraste (texto sobre fondo > 12:1)
+# y la misma familia tipografica en toda la aplicacion.
+
+[theme]
+base = "light"
+primaryColor = "#1F5FAD"
+backgroundColor = "#F5F7FA"
+secondaryBackgroundColor = "#EEF2F7"
+textColor = "#1A2433"
+borderColor = "#DCE2EA"
+showWidgetBorder = true
+baseRadius = "0.5rem"
+baseFontSize = 15
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+chartCategoricalColors = ["#3B6EA5", "#D9822B", "#4A9D6E", "#B5476B", "#7A5EA8"]
+dataframeHeaderBackgroundColor = "#EEF2F7"
+
+[client]
+# Oculta el menu de desarrollo y el boton "Deploy".
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

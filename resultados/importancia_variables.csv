@@ -1,0 +1,12 @@
+variable,importancia,tipo
+distancia_km,0.5732547700067047,Original
+preparacion_horas,0.22215410155269774,Original
+paquetes,0.06499322352122404,Original
+trafico,0.048671146016914274,Original
+peso_kg,0.026919572314990543,Original
+experiencia_conductor,0.023045200843728117,Nueva
+antiguedad_vehiculo,0.017411104411796066,Nueva
+dia_semana,0.011276826093409261,Nueva
+zona_destino,0.0062269036632170895,Nueva
+requiere_firma,0.0032903489608831003,Nueva
+entrega_express,0.002756802614434975,Nueva
