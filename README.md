@@ -1,10 +1,10 @@
-# Sistema inteligente para un centro de distribución
+# Sistema inteligente para centro de distribución
 
 Examen de la Unidad 3 de Fundamentos de Inteligencia Artificial. Logística Mexicana S.A. de C.V.
 
 Es la versión modular del examen resuelto `p28examenunidad3.py`, separada en un archivo por actividad, con carga masiva en Spark y una interfaz web con Streamlit.
 
-## Actividades
+## Estructura
 
 | Archivo | Qué hace |
 |---|---|
